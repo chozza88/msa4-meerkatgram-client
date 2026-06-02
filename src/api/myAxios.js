@@ -10,7 +10,7 @@ const myAxios = axios.create({
   headers:{
     'Content-Type': 'application/json',
   },
-  // 크로스 도메인(서로 다른 도메인)에 요청을 보낼 때, 
+  // 크로스 도메인(서로 다른 도메인)에 요청을 보낼 때,  
   // credential 정보를 담아서 보낼지 여부를 설정
   //    credential 정보: cookies, header Authorization 항목 등등
   withCredentials: true,
@@ -38,8 +38,11 @@ myAxios.interceptors.request.use(async (config)=>{
     }
 
   }
+  if(accessToken){
+    config.headers.Authorization = `Bearer ${accessToken}`;
+    
+  }
 
-  config.headers.Authorization = `Bearer ${accessToken}`;
   return config;
 });
 
