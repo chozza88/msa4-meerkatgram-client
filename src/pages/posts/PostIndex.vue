@@ -3,6 +3,7 @@ import { onBeforeMount, onBeforeUnmount, ref } from 'vue';
 import MyButton from '../../components/button/MyButton.vue';
 import usePostIndexStore from '../../store/post/usePostIndexStore.js';
 import { useRouter } from 'vue-router';
+import useMyErrorStore from '../../store/error/useMyErrorStore.js';
 // ---------------- 스토어로 이관 start-------------------- 
 // const posts = ref([]);
 // const isLastPage = ref(false);
@@ -34,9 +35,19 @@ import { useRouter } from 'vue-router';
 // ---------------- 스토어로 이관 end-------------------- 
 const router = useRouter();
 const postIndexStore = usePostIndexStore();
+const myErrorStore = useMyErrorStore();
+
+const getPagination = async(page=1)=>{
+  try{
+    await postIndexStore.getPostPagination(page);
+  }catch(error){
+    myErrorStore.setErrorInfo(error);
+    router.replace('/error')
+  }
+}
 
 const getNextPage = async()=>{
-  await postIndexStore.getPostPagination(postIndexStore.getNextPageNumber);
+  await getPagination(postIndexStore.getNextPageNumber);
 }
 
 const redirectShow = (id)=>{
@@ -44,7 +55,7 @@ const redirectShow = (id)=>{
 }
 
 // 라이플 사이클
-onBeforeMount(postIndexStore.getPostPagination);
+onBeforeMount(getPagination);
 onBeforeUnmount(postIndexStore.clearPostIndex);
 </script>
 

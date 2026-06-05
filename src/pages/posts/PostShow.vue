@@ -3,23 +3,24 @@ import { onBeforeMount, onBeforeUnmount } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { usePostShowStore } from '../../store/post/usePostShowStore';
 import { useAuthStore } from '../../store/auth/useAuthStore';
+import useMyErrorStore from '../../store/error/useMyErrorStore';
 
 // 현재 경로와 관련된 기능을 사용하려면, useRoute()를 사용하면 됨.
 const route = useRoute();
 const router = useRouter();
 const postShowStore = usePostShowStore();
 const authStore = useAuthStore();
+const myErrorStore = useMyErrorStore();
 
 onBeforeMount(async()=>{
   try{
     await postShowStore.getPost(route.params.id);
   }catch(error){
-    const msg = error?.response?.data.data?error?.response?.data.data:"포스트 획득 실패";
-    alert(msg);
-    router.replace('/')
+    myErrorStore.setErrorInfo(error);
+    router.replace('/error');
   }
 });
-onBeforeUnmount(postShowStore.clearPostShow());
+onBeforeUnmount(()=>{postShowStore.clearPostShow()});
 </script>
 
 
