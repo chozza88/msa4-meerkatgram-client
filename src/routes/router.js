@@ -6,6 +6,7 @@ import Login from "../pages/auth/Login.vue";
 import { useAuthStore } from "../store/auth/useAuthStore.js";
 import PostShow from "../pages/posts/PostShow.vue";
 import Registration from "../pages/auth/Registration.vue";
+import PostCreate from "../pages/posts/PostCreate.vue";
 
 const setMeta = (isAuthenticated, isGuestOnly)=>{
   return{
@@ -32,10 +33,16 @@ const routes =[
     meta: setMeta(false, true)
   },
   // 게시글 관련
+  
   {
     path: '/posts',
     component:PostIndex,
     meta: setMeta(false, false),
+  },
+  {
+    path: '/post/create',
+    component:PostCreate,
+    meta: setMeta(true, false),
   },
   {
     path: '/posts/:id',

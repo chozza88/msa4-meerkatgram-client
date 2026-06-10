@@ -30,8 +30,27 @@ export const useFileStore = defineStore("filestore", ()=>{
       return null;
     }
   }
+  const uploadPost = async(file)=>{
+    try{
+      const url = '/api/files/posts';
+      const data= new FormData();
+      data.append('file', file);
+      const config = {
+        headers:{
+          'Content-type': 'multipart/form-data'
+        }
+      }
+      const res = await myAxios.post(url, data, config);
+      return res.data.data.fileUri;
+
+    }catch(error){
+      console.error(error);
+      return null;
+    }
+  }
 
   return {
     uploadProfile,
+    uploadPost,
   }
 })

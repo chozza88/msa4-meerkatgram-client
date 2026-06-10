@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { usePostShowStore } from '../../store/post/usePostShowStore';
 import { useAuthStore } from '../../store/auth/useAuthStore';
 import useMyErrorStore from '../../store/error/useMyErrorStore';
+import { usePostDeleteStore } from '../../store/post/usePostDeleteStore';
 
 // 현재 경로와 관련된 기능을 사용하려면, useRoute()를 사용하면 됨.
 const route = useRoute();
@@ -11,6 +12,19 @@ const router = useRouter();
 const postShowStore = usePostShowStore();
 const authStore = useAuthStore();
 const myErrorStore = useMyErrorStore();
+const postDelete = usePostDeleteStore();
+
+
+const deletePost = async()=>{
+  try{
+    await postDelete.postDelete(route.params.id);
+    authStore.userInfo.countPosts--;
+    router.push("/");
+  }catch(error){
+    myErrorStore.setErrorInfo(error);
+    router.replace('/error');
+  }
+}
 
 onBeforeMount(async()=>{
   try{
@@ -30,6 +44,7 @@ onBeforeUnmount(()=>{postShowStore.clearPostShow()});
   <div class="option-box">
     <div class="delete-box">
       <div 
+        @click="deletePost"
         class="delete-icon"
         v-if="postShowStore.post.userId === authStore.userInfo.id"
       ></div>
