@@ -1,9 +1,14 @@
 <script setup>
+import { useRouter } from 'vue-router';
 import { useAuthStore } from '../store/auth/useAuthStore';
 
 const authStore = useAuthStore();
-
+const router = useRouter();
+const redirectClickCreatePost=()=>{
+  router.push('/post/create');
+}
 </script>
+
 
 
 
@@ -30,6 +35,7 @@ const authStore = useAuthStore();
         <div 
           class="redirect-icon-posts-create bg-image-square"
           style="background-image: url('/icons/plus-sign.png');"
+          @click="redirectClickCreatePost()"
           ></div>
         <div 
         class="redirect-icon-users-info bg-image-square"
